@@ -875,7 +875,7 @@ class CLIConfig(BaseConfig):
             "generated pool size uses explicit `--num-dataset-entries`, then `--num-conversations`. "
             "CLI-created pools next fall back to `--request-count`; with `--config`, `--request-count` "
             "preserves the configured pool size. Unspecified pool size defaults to 100 entries; "
-            "`--num-conversations` limits issued conversations; "
+            "`--num-conversations` limits issued conversations outside fixed-schedule mode; "
             "batch sizes > 1 sample each modality independently from a flat pool and do not preserve "
             "per-entry associations - use `single_turn` if paired modalities must stay together). "
             "Requires `--input-file`. Mutually exclusive with `--public-dataset`.",
@@ -1121,9 +1121,12 @@ class CLIConfig(BaseConfig):
     conversation_num: Annotated[
         Any,
         Field(
-            description="The total number of conversations to issue during benchmarking, "
-            "including from ordinary file datasets.\n"
+            description="The total number of conversations to issue during benchmarking "
+            "outside fixed-schedule mode, including from ordinary file datasets.\n"
             "Each conversation represents a single request session between client and server.\n"
+            "Fixed-schedule mode derives its session limit from the loaded dataset's "
+            "conversation count instead of this requested limit; this option's dataset-sizing "
+            "effects still apply. "
             "When --num-dataset-entries is not explicitly set, also determines the "
             "number of unique conversations to generate for synthetic and custom random_pool datasets, "
             "and limits file-backed Weka source selection to that many eligible traces. "
@@ -1158,7 +1161,8 @@ class CLIConfig(BaseConfig):
             "used as a turn in conversations. Entries are reused across conversations and turns according to `--dataset-sampling-strategy`. "
             "Higher values provide more diversity. For random_pool files, sizes generated conversations without limiting pool rows. "
             "Does not cap source records in single_turn, multi_turn, raw_payload, or most trace files. For weka_trace files, selects only the first eligible traces up to this limit; "
-            "use --num-conversations to limit conversations issued from ordinary files. "
+            "use --num-conversations to limit conversations issued from ordinary files outside "
+            "fixed-schedule mode. "
             "For CLI-created datasets, only explicitly set options participate in dataset sizing, "
             "in this order: --num-dataset-entries, --num-conversations, --request-count. "
             "If none is explicit, generated pools default to 100; file-backed Weka traces "

@@ -16,9 +16,11 @@ selects only the first eligible traces for reconstruction: a limit of 2 with
 five eligible traces loads two; the others cannot participate in replay.
 For `random_pool`, it controls the
 number of generated conversations sampled from the complete pool; it does not
-trim the pool. To limit conversations issued from an ordinary custom file, use
-`--num-conversations N`. A conversation includes all turns grouped under its
-session ID, so this is a conversation limit, not a row or turn limit.
+trim the pool. Outside fixed-schedule mode, use `--num-conversations N` to limit
+conversations issued from an ordinary custom file. A conversation includes all
+turns grouped under its session ID, so this is a conversation limit, not a row or
+turn limit. Fixed-schedule replay instead derives its session limit from the
+loaded conversation count.
 
 For example, to issue two conversations from a five-row single-turn file:
 
